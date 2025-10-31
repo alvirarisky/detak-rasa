@@ -1,0 +1,349 @@
+/* src/pages/TruthOrDarePlayPage.css */
+
+/* -- Container Utama -- */
+.tod-container {
+  font-family: "Poppins", sans-serif;
+  background-color: #242424;
+  color: #f4f1de;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.tod-title {
+  margin-bottom: 0.5rem;
+  font-weight: 300;
+  font-size: 1.5rem;
+}
+
+.tod-title strong {
+  font-weight: 600;
+  color: #e07a5f;
+}
+
+/* -- Area Spin Wheel -- */
+.spin-wheel-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.spin-wheel-container {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spin-wheel-pointer {
+  position: absolute;
+  top: -10px;
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-top: 30px solid #f4f1de;
+  z-index: 10;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+}
+
+.spin-wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(#3d405b 0% 50%, #e07a5f 50% 100%);
+  border: 8px solid #f4f1de;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  position: relative;
+  transition: transform 4s cubic-bezier(0.25, 1, 0.5, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.spin-wheel-text {
+  position: absolute;
+  color: #f4f1de;
+  font-size: 2.5rem;
+  font-weight: bold;
+  pointer-events: none; /* Biar tidak bisa di-klik */
+}
+
+.spin-wheel-text.truth {
+  transform: rotate(90deg);
+}
+
+.spin-wheel-text.dare {
+  transform: rotate(-90deg);
+}
+
+.spin-button {
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+  background-color: #81b29a;
+  color: #242424;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s;
+  font-weight: bold;
+}
+
+.spin-button:hover {
+  transform: scale(1.05);
+}
+.spin-button:disabled {
+  background-color: #555;
+  cursor: not-allowed;
+}
+
+/* GANTI SEMUA STYLE KARTU & TOMBOL DENGAN VERSI FINAL INI */
+
+.card-choice-grid {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  perspective: 1000px;
+}
+
+.card-container {
+  width: 150px;
+  height: 220px;
+  cursor: pointer;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+/* Efek hover standar saat belum ada kartu dipilih */
+.card-container:hover {
+  transform: translateY(-10px);
+}
+
+/* Kartu yang TIDAK DIPILIH akan menghilang */
+.card-container.faded-out {
+  opacity: 0;
+  pointer-events: none; /* Jadi tidak bisa diklik */
+  transform: scale(0.9);
+}
+
+/* Kartu yang DIPILIH akan maju sedikit dan membalik */
+.card-container.revealed {
+  transform: scale(1.1); /* Sedikit lebih besar */
+  z-index: 10;
+  cursor: default;
+}
+
+.card-container.revealed .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* --- Bagian Dalam Kartu (Inner & Faces) --- */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card-face-back {
+  background-color: #3d405b;
+  border: 4px solid #f4f1de;
+  font-size: 3rem;
+}
+
+.card-face-front {
+  background-color: #f4f1de;
+  color: #242424;
+  transform: rotateY(180deg);
+  padding: 1.2rem;
+  flex-direction: column;
+  text-align: center;
+  font-size: 1.1rem; /* Sedikit diperbesar agar mudah dibaca */
+}
+
+.card-face-front h3 {
+  color: #e07a5f;
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+  font-size: 1.2rem;
+}
+
+/* --- Area Tombol Hasil --- */
+.result-buttons {
+  margin-top: 5rem;
+  display: flex; /* KUNCI PERBAIKAN TOMBOL */
+  justify-content: center;
+  gap: 1rem; /* Beri jarak antar tombol */
+  animation: fadeInOut 2s ease-in-out;
+}
+
+.result-button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  color: #f4f1de;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* -- Area Mini Game -- */
+.minigame-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: 500px;
+}
+
+.minigame-container {
+  width: 100%;
+  height: 80px;
+  background-color: #242424;
+  border-radius: 10px;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  border: 4px solid #f4f1de;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.minigame-zone {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.minigame-zone.truth {
+  background-color: #e07a5f;
+  color: #f4f1de;
+}
+
+.minigame-zone.dare {
+  background-color: #3d405b;
+  color: #f4f1de;
+}
+
+.minigame-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 100%;
+  background-color: #f4f1de;
+  box-shadow: 0 0 10px #fff;
+  /* Animasi akan di-handle oleh React */
+}
+
+/* Animasi menggunakan Keyframes */
+@keyframes slide {
+  0% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(490px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+.minigame-bar.running {
+  animation: slide 0.3s linear infinite;
+}
+
+.action-button {
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+  background-color: #81b29a;
+  color: #242424;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s;
+  font-weight: bold;
+  width: 100%;
+}
+
+/* -- Tampilan Hasil Truth/Dare -- */
+.result-splash-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  position: absolute; /* Tampil di atas konten lain */
+  top: 0;
+  left: 0;
+  background-color: #242424;
+  animation: fadeInOut 2s ease-in-out;
+}
+
+.result-splash-text {
+  font-size: 6rem;
+  font-weight: bold;
+  transform: scale(0.8);
+  opacity: 0;
+  animation: popIn 2s ease-in-out;
+}
+
+.result-splash-text.truth {
+  color: #e07a5f;
+}
+
+.result-splash-text.dare {
+  color: #3d405b;
+}
+
+/* Animasi untuk layar dan teks */
+@keyframes fadeInOut {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  20%,
+  80% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

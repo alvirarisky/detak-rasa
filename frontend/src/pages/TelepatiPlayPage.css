@@ -1,0 +1,86 @@
+/* src/pages/TelepatiPlayPage.css */
+.telepati-container {
+    font-family: 'Poppins', sans-serif;
+    background-color: #242424;
+    color: #f4f1de;
+    min-height: 100vh;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.telepati-header {
+    width: 100%;
+    text-align: center;
+    padding: 1rem;
+}
+
+.telepati-header h2 {
+    margin: 0;
+    color: #e07a5f;
+    font-size: 2rem;
+}
+
+.telepati-game-area {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 500px;
+    flex-grow: 1;
+}
+
+.player-zone {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    width: 100%;
+}
+
+.player-zone:first-child {
+    border-bottom: 2px dashed #3d405b;
+}
+
+.player-zone input {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.2rem;
+    margin: 1rem 0;
+    background-color: #3d405b;
+    border: 1px solid #f4f1de;
+    color: #f4f1de;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.player-zone button {
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    background-color: #e07a5f;
+    color: #f4f1de;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.player-zone button:disabled {
+    background-color: #555;
+    color: #999;
+}
+
+.telepati-result-screen {
+    text-align: center;
+    padding: 2rem;
+}
+
+.telepati-result-screen h2 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+}
+
+.telepati-result-screen p {
+    font-size: 1.2rem;
+}
